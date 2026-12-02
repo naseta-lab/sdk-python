@@ -128,8 +128,8 @@ def base_url(value: str) -> str:
             not parts.hostname
             or parts.username is not None
             or parts.password is not None
-            or parts.query
-            or parts.fragment
+            or "?" in value
+            or "#" in value
             or parts.path not in ("", "/")
             or any(ord(character) <= 32 for character in value)
         ):

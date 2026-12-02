@@ -1781,6 +1781,11 @@ def test_token_environment_and_https_origin_rejection(monkeypatch: pytest.Monkey
         "http://127.0.0.1.example",
         "https://user:password@example.com",
         "https://example.com?token=secret",
+        "https://example.com?",
+        "https://example.com#",
+        "https://example.com/?",
+        "https://example.com/#",
+        "http://127.0.0.1:8080?",
         "https://example.com/api/v1",
         " https://example.com",
     ]:
